@@ -1,8 +1,11 @@
 # Task Manager CLI 📝
 
-A colorful command-line task manager tool built with Node.js.
+A colorful command-line task manager tool built with Java Script.
+| | |
+|:-------------------------:|:-------------------------:|
+| <img src="img/1.png"> | <img src="img/2.png"> |
+| <img src="img/3.png"> | <img src="img/4.png">|
 
-## Features
 
 - ✅ Add tasks
 - 📋 View task list
@@ -56,3 +59,13 @@ task-manager-cli/
 ├── README.md
 └── .gitignore
 ```
+
+#### Uninstall
+
+```bash
+    npm unlink -g
+```
+
+
+#### Licence
+MIT © 2025 Sojibul Islam
