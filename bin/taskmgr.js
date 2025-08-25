@@ -10,16 +10,26 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Go up to project root and into data/tasks.json
-const filePath = path.resolve(__dirname, "../data/tasks.json");
+const dataDir = path.join(__dirname, "..", "data");
+const taskFile = path.join(dataDir, 'tasks.json');
+// const filePath = path.resolve(__dirname, "../data/tasks.json");
 
-if (!fs.existsSync(filePath)) {
-    fs.writeFileSync(filePath, JSON.stringify([]));
+if (!fs.existsSync(dataDir)){
+    fs.mkdirSync(dataDir, {recursive:true});
 }
+
+if (!fs.existsSync(taskFile)){
+    fs.writeFileSync(taskFile, [], 'utf-8');
+}
+
+// if (!fs.existsSync(filePath)) {
+//     fs.writeFileSync(filePath, JSON.stringify([]));
+// }
 
 // Load tasks from file or return empty array
 function loadTasks() {
     try {
-        const data = fs.readFileSync(filePath, "utf-8");
+        const data = fs.readFileSync(taskFile, "utf-8");
         return JSON.parse(data);
     } catch (err) {
         return []; // If file doesn't exist or is empty
@@ -28,7 +38,7 @@ function loadTasks() {
 
 // Save tasks to file
 function saveTasks(tasks) {
-    fs.writeFileSync(filePath, JSON.stringify(tasks, null, 2), "utf-8");
+    fs.writeFileSync(taskFile, JSON.stringify(tasks, null, 2), "utf-8");
 }
 
 const rl = readline.createInterface({
@@ -61,7 +71,7 @@ const handleInput = (option) => {
             break;
 
         case "2":
-            console.log(chalk.yellow.bold("\n📋 Your Tasks:"));
+            console.log(chalk.yellow.bold("\n📋 Your Tasks: "));
             if (todos.length === 0) {
                 console.log(chalk.gray("No tasks yet."));
             } else {
