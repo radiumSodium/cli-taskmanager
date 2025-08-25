@@ -19,7 +19,7 @@ if (!fs.existsSync(dataDir)){
 }
 
 if (!fs.existsSync(taskFile)){
-    fs.writeFileSync(taskFile, [], 'utf-8');
+    fs.writeFileSync(taskFile, JSON.stringify([]), 'utf-8');
 }
 
 // if (!fs.existsSync(filePath)) {
